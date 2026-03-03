@@ -1,0 +1,104 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* BACKGROUNDS DARK - EIGHT SLEEP STYLE (True Blacks) */
+  --color-bg-dark-primary: #030507;
+  --color-bg-dark-secondary: #080C0E;
+  --color-bg-dark-elevated: #0C1215;
+  --color-bg-black-tier: #000000;
+
+  /* BRAND */
+  --color-teal-dark: #1E4F5D;
+  --color-cyan: #3BBFCF;
+  --color-lavender: #8BB8D4;
+  --color-mint: #A8D5B5;
+
+  /* BLACK TIER */
+  --color-gold: #D4AF37;
+
+  /* GLASSMORPHISM - OPTICAL GRADE */
+  --glass-bg: rgba(59, 191, 207, 0.02);
+  --glass-border: rgba(255, 255, 255, 0.06);
+  --glass-blur: 40px;
+}
+
+@layer base {
+  body {
+    @apply bg-dark-primary text-slate-200 font-body antialiased selection:bg-brand-cyan/20 selection:text-brand-cyan;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-display font-bold tracking-tight text-white;
+  }
+}
+
+@layer components {
+
+  /* The Ultimate Glass Card - Eight Sleep Inspired */
+  .glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(var(--glass-blur)) saturate(150%);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(150%);
+    @apply rounded-3xl relative overflow-hidden isolate transition-colors duration-500;
+  }
+
+  /* Structural Border (Subtler than before) */
+  .glass-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.02) 100%);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .glass-card--black {
+    @apply glass-card;
+    background: rgba(212, 175, 55, 0.02);
+  }
+
+  .glass-card--black::before {
+    background: linear-gradient(180deg, rgba(212, 175, 55, 0.15) 0%, rgba(212, 175, 55, 0.02) 100%);
+  }
+
+  /* Utility for masking borders with cursor glow */
+  .mask-exclude {
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+  }
+}
+
+@layer utilities {
+  .text-glow {
+    text-shadow: 0 0 20px rgba(59, 191, 207, 0.4), 0 0 40px rgba(59, 191, 207, 0.2);
+  }
+
+  .text-glow-gold {
+    text-shadow: 0 0 20px rgba(212, 175, 55, 0.4), 0 0 40px rgba(212, 175, 55, 0.2);
+  }
+
+  /* Noise overlay utility */
+  .bg-noise-fine {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opactiy='0.05'/%3E%3C/svg%3E");
+    opacity: 0.04;
+    mix-blend-mode: overlay;
+    pointer-events: none;
+  }
+}
